@@ -85,3 +85,43 @@ modeChips.forEach((chip) => {
 });
 
 updateTimerDisplay();
+// 4. 오늘 요일의 강의 및 마감 임박 과제 대시보드 자동 연동
+function renderDashboardSummary() {
+  const todayClassesEl = document.getElementById("today-classes");
+  const urgentTasksEl = document.getElementById("urgent-tasks");
+
+  const todayKor = weekNames[new Date().getDay()];
+  const scheduleData = JSON.parse(localStorage.getItem("campusflow_timetable_v1")) || {};
+  const todayList = [];
+
+  for (let p = 1; p <= 6; p++) {
+    const item = scheduleData[`${todayKor}-${p}`];
+    if (item) todayList.push({ period: p, ...item });
+  }
+
+  if (todayClassesEl && todayList.length > 0) {
+    todayClassesEl.innerHTML = todayList
+      .map((c) => `<li><strong>${c.period}교시 · ${c.name}</strong><span>${c.room || "강의실 미정"}</span></li>`)
+      .join("");
+  }
+
+  const tasks = JSON.parse(localStorage.getItem("campusflow_tasks_v1")) || [];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const urgentList = tasks.filter((t) => {
+    if (t.done) return false;
+    const target = new Date(t.date);
+    target.setHours(0, 0, 0, 0);
+    const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+    return diff <= 3;
+  });
+
+  if (urgentTasksEl && urgentList.length > 0) {
+    urgentTasksEl.innerHTML = urgentList
+      .map((t) => `<li><span><strong>[${t.category}]</strong> ${t.title}</span><span class="dday-tag urgent">${t.date}</span></li>`)
+      .join("");
+  }
+}
+
+renderDashboardSummary();
