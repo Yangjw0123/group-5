@@ -70,4 +70,18 @@ clearBtn.addEventListener("click", () => {
   }
 });
 
-renderTimetable();
+renderTimetable();// 시연용 시간표 예시 데이터 자동 채우기
+const sampleBtn = document.getElementById("sample-timetable");
+if (sampleBtn) {
+  sampleBtn.addEventListener("click", () => {
+    scheduleData = {
+      "월-1": { name: "전자기학", room: "제1공학관 301" },
+      "수-1": { name: "전자기학", room: "제1공학관 301" },
+      "화-2": { name: "미분적분학2", room: "경상관 204" },
+      "목-2": { name: "미분적분학2", room: "경상관 204" },
+      "금-3": { name: "오픈소스SW실습", room: "학술정보관 PC실" }
+    };
+    saveTimetable();
+    renderTimetable();
+  });
+}

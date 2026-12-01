@@ -50,4 +50,26 @@
 .dday-tag.urgent {
   background: #fee2e2;
   color: #b91c1c;
+}/* ===== 다크모드 & 모바일 반응형 완성 (3일차 팀원 2) ===== */
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --border: #334155;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
 }
