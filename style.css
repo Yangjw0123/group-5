@@ -1,75 +1,76 @@
-/* ===== 과제 & D-Day 리스트 스타일 (팀원 3) ===== */
-.filter-group {
-  display: flex;
-  gap: 6px;
-}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFlow - 대학생 일정 및 일과 관리</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="logo">🎓 CampusFlow</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">홈 대시보드</a>
+        <a href="timetable.html">주간 시간표</a>
+        <a href="tasks.html">과제 &amp; D-Day</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <span id="today-date" class="date-badge">2026.11.30</span>
+      <button id="theme-toggle" class="btn-outline">🌙 다크모드</button>
+    </div>
+  </header>
 
-.task-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+  <main class="container">
+    <section class="hero-banner">
+      <h1>오늘의 캠퍼스 일과 브리핑</h1>
+      <p>강의 시간표, 마감 임박 과제, 공강 집중 타이머를 한곳에서 관리하세요.</p>
+    </section>
 
-.task-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
-}
+    <div class="dashboard-grid">
+      <section class="card">
+        <div class="card-header">
+          <h2>📅 오늘의 강의 일정</h2>
+          <a href="timetable.html" class="link-more">전체 시간표 →</a>
+        </div>
+        <ul id="today-classes" class="summary-list">
+          <li class="empty-msg">등록된 오늘 강의가 없습니다. 시간표 탭에서 강의를 추가해 보세요.</li>
+        </ul>
+      </section>
 
-.task-item.done .task-title {
-  text-decoration: line-through;
-  color: var(--text-muted);
-}
+      <section class="card">
+        <div class="card-header">
+          <h2>🔥 마감 임박 과제 (D-3 이내)</h2>
+          <a href="tasks.html" class="link-more">전체 과제 →</a>
+        </div>
+        <ul id="urgent-tasks" class="summary-list">
+          <li class="empty-msg">3일 이내 마감되는 과제가 없습니다.</li>
+        </ul>
+      </section>
 
-.task-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+      <section class="card full-span">
+        <div class="card-header">
+          <h2>⏱️ 공강 시간 뽀모도로 타이머</h2>
+          <span class="badge">집중 루틴</span>
+        </div>
+        <div class="timer-box">
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="timer-controls">
+            <button id="timer-start" class="btn-primary">시작</button>
+            <button id="timer-pause" class="btn-outline">일시정지</button>
+            <button id="timer-reset" class="btn-outline">리셋</button>
+          </div>
+          <div class="mode-buttons">
+            <button class="chip active" data-minutes="25">집중 25분</button>
+            <button class="chip" data-minutes="50">딥워크 50분</button>
+            <button class="chip" data-minutes="10">휴식 10분</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 
-.task-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.dday-tag {
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 4px 9px;
-  border-radius: 6px;
-  background: #dbeafe;
-  color: #1e40af;
-}
-
-.dday-tag.urgent {
-  background: #fee2e2;
-  color: #b91c1c;
-}/* ===== 다크모드 & 모바일 반응형 완성 (3일차 팀원 2) ===== */
-body.dark {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --border: #334155;
-  --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-}
-
-@media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;
-    gap: 10px;
-    padding: 12px 16px;
-  }
-
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-  }
-}
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
