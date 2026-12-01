@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주간 강의 시간표 - CampusFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="logo">🎓 CampusFlow</a>
+      <nav class="nav-links">
+        <a href="index.html">홈 대시보드</a>
+        <a href="timetable.html" class="active">주간 시간표</a>
+        <a href="tasks.html">과제 &amp; D-Day</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <button id="sample-timetable" class="btn-outline">예시 채우기</button>
+      <button id="clear-timetable" class="btn-text-danger">전체 초기화</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <h2>📅 이번 학기 주간 시간표</h2>
+        <span class="badge">셀 클릭 시 삭제</span>
+      </div>
+
+      <form id="class-form" class="inline-form">
+        <input type="text" id="class-name" placeholder="과목명 (예: 전자기학)" required />
+        <select id="class-day">
+          <option value="월">월요일</option>
+          <option value="화">화요일</option>
+          <option value="수">수요일</option>
+          <option value="목">목요일</option>
+          <option value="금">금요일</option>
+        </select>
+        <select id="class-period">
+          <option value="1">1교시 (09:00)</option>
+          <option value="2">2교시 (10:30)</option>
+          <option value="3">3교시 (12:00)</option>
+          <option value="4">4교시 (13:30)</option>
+          <option value="5">5교시 (15:00)</option>
+          <option value="6">6교시 (16:30)</option>
+        </select>
+        <input type="text" id="class-room" placeholder="강의실 (예: 제1공학관 302호)" />
+        <button type="submit" class="btn-primary">강의 추가</button>
+      </form>
+
+      <div class="table-wrapper">
+        <table id="timetable">
+          <thead>
+            <tr>
+              <th>교시</th>
+              <th>월</th>
+              <th>화</th>
+              <th>수</th>
+              <th>목</th>
+              <th>금</th>
+            </tr>
+          </thead>
+          <tbody id="timetable-body">
+            <tr><td>1교시</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>2교시</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>3교시</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>4교시</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>5교시</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>6교시</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/timetable.js"></script>
+</body>
+</html>
